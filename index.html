@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pub quiz um Ástu Fjeldsted</title>
+<meta name="claude:search" content="Spurningakeppni á íslensku með tíu fjölvalsspurningum um Ástu Fjeldsted, næsta forstjóra Landsvirkjunar. Ein spurning í einu, fjórir valkostir, rétt svar sýnt strax og stig talin í lokin. Dökkgrænt kráarútlit með gylltum áherslum, eins og pub quiz eða trivia leikur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3ecdc,#0b2a21);--card:light-dark(#0f3b2e,#123f31);--ink:light-dark(#14251f,#f3ecdc);--on:#f6efde;--brass:#e3b445;--ok:#3fbf7f;--bad:#e2574c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:820px;margin:0 auto;padding:28px 18px 8px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:6px 0 0;opacity:.75;font-size:15px}
+#score{font-family:"Archivo Black";font-size:20px;color:var(--brass);background:var(--card);padding:8px 14px;border-radius:999px}
+</style>
+<header>
+  <div>
+    <h1>Pub quiz um Ástu Fjeldsted</h1>
+    <p>Hvað veistu um næsta forstjóra Landsvirkjunar?</p>
+  </div>
+  <div id="score">0 stig</div>
+</header>
+
+<style>
+main{max-width:820px;margin:0 auto;padding:12px 18px 40px}
+.card{background:var(--card);color:var(--on);border-radius:22px;padding:clamp(20px,4vw,40px);box-shadow:0 10px 30px rgb(0 0 0/.18);min-height:420px;display:flex;flex-direction:column;gap:22px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:28px;height:8px;border-radius:4px;background:rgb(255 255 255/.18)}
+.dots i.on{background:var(--brass)}.dots i.r{background:var(--ok)}.dots i.w{background:var(--bad)}
+.num{color:var(--brass);font-weight:600;font-size:15px}
+.card h2{font-size:clamp(22px,3.6vw,32px);line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.opts button{min-height:60px;text-align:start;padding:14px 16px;border-radius:14px;border:2px solid rgb(255 255 255/.22);background:rgb(255 255 255/.06);color:var(--on);display:flex;gap:12px;align-items:center;transition:background .15s,border-color .15s}
+.opts button:hover:not(:disabled){border-color:var(--brass);background:rgb(227 180 69/.12)}
+.opts b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--brass);color:#14251f;font-family:"Archivo Black"}
+.opts button.right{border-color:var(--ok);background:rgb(63 191 127/.22)}
+.opts button.wrong{border-color:var(--bad);background:rgb(226 87 76/.22)}
+.opts button:disabled{cursor:default}
+.foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:auto}
+.msg{font-weight:600;font-size:18px}
+.next{min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--brass);color:#14251f;font-weight:600}
+.big{font-size:clamp(56px,14vw,110px);color:var(--brass);font-family:"Archivo Black";line-height:1}
+.review{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.review li{padding:10px 12px;border-radius:10px;background:rgb(255 255 255/.06);font-size:15px}
+.review li span{font-weight:600}
+</style>
+<main><div class="card" id="card" aria-live="polite"></div></main>
+
+<script>
+{
+const Q=[
+["Foreldrar Ástu voru bæði kennarar, en á árunum 1980 til 1990 störfuðu þau líka sem fararstjórar á sumrin. Í hvaða landi?",["Noregi","Danmörku","Spáni","Þýskalandi"],1],
+["Níu ára hélt Ásta tombólu með vinkonunni Hörpu Ólafsdóttur. Fyrir hvaða samtök söfnuðu þær?",["Barnaspítala Hringsins","Hjálparstarf kirkjunnar","Rauða krossinn","UNICEF"],2],
+["Tólf ára byrjaði Ásta að missa hárið, og það hrundi meðal annars af henni í hárgreiðslu í Þjóðleikhúsinu. Af hverju missti hún hárið?",["Vegna streitu og of mikils álags","Vegna ofnæmis fyrir hárlit","Vegna krabbameins","Vegna hárgreiðslu sem var of föst"],0],
+["Árið 1994 dansaði Ásta í Þjóðleikhúsinu með Gunnlaugi Egilssyni, sem varð seinna dansari hjá Konunglega sænska ballettinum. Hvers konar dans sýndu þau?",["Spænskan dans","Írskan dans","Ungverskan dans","Rússneskan dans"],3],
+["Fyrsta starf Ástu var í verslun í Breiðholtinu. Hvað hét verslunin?",["Þín verslun","Hagkaup","Nóatún","10-11"],0],
+["Árið 2004 fékk Ásta áminningu frá lögreglu fyrir að veita fólki áfengi utandyra eftir klukkan tíu um kvöld. Á hvaða kaffihúsi vann hún?",["Kaffi Reykjavík","Kaffibrennslunni","Prikinu","Kaffi París"],3],
+["Sumarið 2006 skrifuðu Ásta og 27 aðrar konur bréf í Morgunblaðið gegn lögbundnum kynjakvóta í stjórnum skráðra fyrirtækja. Hver var yfirskrift bréfsins?",["„Við erum tilbúnar“","„Konur geta“","„Engan kvóta, takk“","„Jafnrétti án laga“"],0],
+["Í MR kepptu Ásta og verðandi eiginmaður hennar, Bolli Thoroddsen, um embætti Inspector Scholae. Hvernig fór?",["Ásta vann","Þau deildu embættinu","Bolli vann","Hvorugt, þriðji frambjóðandinn vann"],2],
+["Ásta og Bolli byrjuðu saman árið 2013 og trúlofuðu sig fjórum árum síðar, bæði skiptin á sama degi ársins. Hvaða dagur er það?",["Gamlárskvöld","Þorláksmessa","Valentínusardagurinn","Sumardagurinn fyrsti"],1],
+["Ásta hefur bent á að fjögur af níu félögum sem selja heimilum og fyrirtækjum rafmagn séu í opinberri eigu. Hvaða félag innan Festis keppir við þau?",["Krónan","Elko","Lyfja","N1"],3]
+];
+const L="abcd",card=document.getElementById('card'),sc=document.getElementById('score');
+let s={i:0,picks:[]};
+const pts=()=>s.picks.filter((p,k)=>p===Q[k][2]).length;
+const save=()=>window.claude?.hot?.snapshot?.(()=>s);
+function dots(){return '<div class="dots">'+Q.map((q,k)=>{const p=s.picks[k];return `<i class="${p==null?(k===s.i?'on':''):(p===q[2]?'r':'w')}"></i>`}).join('')+'</div>'}
+function draw(){
+  sc.textContent=pts()+(pts()===1?' stig':' stig');
+  if(s.i>=Q.length){
+    const n=pts();
+    card.innerHTML=dots()+`<div class="num">Lokastaða</div><div class="big">${n}/10</div><h2>${n>=8?'Algjör Ástu-sérfræðingur!':n>=5?'Vel gert!':'Nú veistu meira um Ástu.'}</h2>
+    <ul class="review">${Q.map((q,k)=>`<li>${k+1}. ${s.picks[k]===q[2]?'✓':'✗'} <span>${q[1][q[2]]}</span></li>`).join('')}</ul>
+    <div class="foot"><span></span><button class="next" id="again">Byrja aftur</button></div>`;
+    document.getElementById('again').onclick=()=>{s={i:0,picks:[]};save();draw()};
+    return;
+  }
+  const q=Q[s.i],p=s.picks[s.i],done=p!=null;
+  card.innerHTML=dots()+`<div class="num">Spurning ${s.i+1} af ${Q.length}</div><h2>${q[0]}</h2>
+  <div class="opts">${q[1].map((o,k)=>`<button data-k="${k}" ${done?'disabled':''} class="${done&&k===q[2]?'right':done&&k===p?'wrong':''}"><b>${L[k]}</b>${o}</button>`).join('')}</div>
+  <div class="foot"><span class="msg">${done?(p===q[2]?'Rétt!':'Rangt. Rétt svar er '+L[q[2]]+'.'):''}</span>${done?`<button class="next" id="nx">${s.i===Q.length-1?'Sjá stig':'Næsta spurning'}</button>`:''}</div>`;
+  card.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{s.picks[s.i]=+b.dataset.k;save();draw();document.getElementById('nx')?.focus()});
+  document.getElementById('nx')?.addEventListener('click',()=>{s.i++;save();draw()});
+}
+const start=d=>{if(d&&Array.isArray(d.picks))s={i:d.i|0,picks:d.picks};draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
